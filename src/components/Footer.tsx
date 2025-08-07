@@ -6,16 +6,12 @@ import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from "luc
 const Footer = () => {
   const footerLinks = {
     product: [
-      { name: "Features", href: "#features" },
       { name: "How It Works", href: "#how-it-works" },
       { name: "Pricing", href: "#pricing" },
       { name: "API Documentation", href: "#" }
     ],
     company: [
       { name: "About Us", href: "#about" },
-      { name: "Careers", href: "#" },
-      { name: "Press", href: "#" },
-      { name: "Partners", href: "#" }
     ],
     support: [
       { name: "Help Center", href: "#" },

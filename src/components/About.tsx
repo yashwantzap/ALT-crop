@@ -81,33 +81,33 @@ const About = () => {
             <Card className="bg-card">
               <CardContent className="p-6 text-center">
                 <div className="w-24 h-24 bg-gradient-hero rounded-full mx-auto mb-4 flex items-center justify-center text-primary-foreground text-2xl font-bold">
-                  DR
+                  NY
                 </div>
-                <h4 className="font-semibold mb-1">Dr. Rebecca Martinez</h4>
-                <p className="text-sm text-primary mb-2">Chief Executive Officer</p>
-                <p className="text-sm text-muted-foreground">PhD in Agricultural Engineering, 15+ years in agtech innovation</p>
+                <h4 className="font-semibold mb-1">Yashwant Chowdary</h4>
+                <p className="text-sm text-primary mb-2"></p>
+                <p className="text-sm text-muted-foreground">B.Tech In Computer Science</p>
               </CardContent>
             </Card>
             
             <Card className="bg-card">
               <CardContent className="p-6 text-center">
                 <div className="w-24 h-24 bg-gradient-hero rounded-full mx-auto mb-4 flex items-center justify-center text-primary-foreground text-2xl font-bold">
-                  AK
+                  SA
                 </div>
-                <h4 className="font-semibold mb-1">Alex Kumar</h4>
-                <p className="text-sm text-primary mb-2">Chief Technology Officer</p>
-                <p className="text-sm text-muted-foreground">Former AI researcher at Stanford, expert in machine learning for agriculture</p>
+                <h4 className="font-semibold mb-1">Saketh Ashrith Reddy</h4>
+                <p className="text-sm text-primary mb-2"></p>
+                <p className="text-sm text-muted-foreground">B.Tech in Computer Science</p>
               </CardContent>
             </Card>
             
             <Card className="bg-card">
               <CardContent className="p-6 text-center">
                 <div className="w-24 h-24 bg-gradient-hero rounded-full mx-auto mb-4 flex items-center justify-center text-primary-foreground text-2xl font-bold">
-                  SJ
+                  RC
                 </div>
-                <h4 className="font-semibold mb-1">Sarah Johnson</h4>
-                <p className="text-sm text-primary mb-2">Head of Farmer Relations</p>
-                <p className="text-sm text-muted-foreground">Third-generation farmer turned advocate for agricultural technology adoption</p>
+                <h4 className="font-semibold mb-1">Rahul Chitturi</h4>
+                <p className="text-sm text-primary mb-2"></p>
+                <p className="text-sm text-muted-foreground">B.Tech in Computer Science</p>
               </CardContent>
             </Card>
           </div>

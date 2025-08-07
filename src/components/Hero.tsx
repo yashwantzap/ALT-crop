@@ -40,9 +40,6 @@ const Hero = () => {
               Get Started Today
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button variant="outline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-              Watch Demo
-            </Button>
           </div>
 
           {/* Stats */}
