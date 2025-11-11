@@ -14,9 +14,7 @@ const Footer = () => {
     ],
     support: [
       { name: "Help Center", href: "#" },
-      { name: "Contact", href: "#contact" },
-      { name: "Community", href: "#" },
-      { name: "Training", href: "#" }
+      { name: "Contact", href: "#contact" }
     ]
   };
 
