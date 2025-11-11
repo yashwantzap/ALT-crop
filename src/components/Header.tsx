@@ -20,7 +20,7 @@ const Header = () => {
           {/* Logo */}
           <div className="flex items-center">
             <Link to="/" className="text-2xl font-bold bg-gradient-hero bg-clip-text text-transparent">
-              CropShift
+              AltCrop
             </Link>
           </div>
 
@@ -38,13 +38,6 @@ const Header = () => {
           </nav>
 
           {/* CTA Button */}
-          <div className="hidden md:flex">
-            <Link to="/auth">
-              <Button variant="cta" size="default">
-                Get Started
-              </Button>
-            </Link>
-          </div>
 
           {/* Mobile menu button */}
           <div className="md:hidden">

@@ -7,8 +7,7 @@ const Footer = () => {
   const footerLinks = {
     product: [
       { name: "How It Works", href: "#how-it-works" },
-      { name: "Pricing", href: "#pricing" },
-      { name: "API Documentation", href: "#" }
+
     ],
     company: [
       { name: "About Us", href: "#about" },
@@ -18,12 +17,6 @@ const Footer = () => {
       { name: "Contact", href: "#contact" },
       { name: "Community", href: "#" },
       { name: "Training", href: "#" }
-    ],
-    legal: [
-      { name: "Privacy Policy", href: "#" },
-      { name: "Terms of Service", href: "#" },
-      { name: "Cookie Policy", href: "#" },
-      { name: "Security", href: "#" }
     ]
   };
 
@@ -40,7 +33,7 @@ const Footer = () => {
         {/* Newsletter Section */}
         <div className="py-12 border-b border-primary-foreground/20">
           <div className="max-w-4xl mx-auto text-center">
-            <h3 className="text-2xl font-bold mb-4">Stay Updated with CropShift</h3>
+            <h3 className="text-2xl font-bold mb-4">Stay Updated with AltCrop</h3>
             <p className="text-primary-foreground/80 mb-6">
               Get the latest farming insights, AI updates, and seasonal tips delivered to your inbox.
             </p>
@@ -63,7 +56,7 @@ const Footer = () => {
             {/* Brand Column */}
             <div className="lg:col-span-2">
               <div className="flex items-center mb-4">
-                <span className="text-2xl font-bold text-accent">CropShift</span>
+                <span className="text-2xl font-bold text-accent">AltCrop</span>
               </div>
               <p className="text-primary-foreground/80 mb-6">
                 Empowering farmers worldwide with AI-driven insights and counterfactual analysis 
@@ -72,7 +65,7 @@ const Footer = () => {
               <div className="space-y-2">
                 <div className="flex items-center text-sm text-primary-foreground/80">
                   <Mail className="w-4 h-4 mr-2" />
-                  hello@cropshift.com
+                  hello@AltCrop.com
                 </div>
                 <div className="flex items-center text-sm text-primary-foreground/80">
                   <Phone className="w-4 h-4 mr-2" />
@@ -135,23 +128,6 @@ const Footer = () => {
                 ))}
               </ul>
             </div>
-
-            {/* Legal Links */}
-            <div>
-              <h4 className="font-semibold mb-4">Legal</h4>
-              <ul className="space-y-2">
-                {footerLinks.legal.map((link) => (
-                  <li key={link.name}>
-                    <a 
-                      href={link.href}
-                      className="text-primary-foreground/80 hover:text-accent transition-colors duration-300 text-sm"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
 
@@ -160,7 +136,7 @@ const Footer = () => {
         {/* Bottom Footer */}
         <div className="py-6 flex flex-col md:flex-row justify-between items-center">
           <div className="text-sm text-primary-foreground/80 mb-4 md:mb-0">
-            © 2024 CropShift. All rights reserved.
+            © 2024 AltCrop. All rights reserved.
           </div>
           
           {/* Social Links */}

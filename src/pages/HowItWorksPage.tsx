@@ -77,17 +77,6 @@ const HowItWorksPage = () => {
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-6">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-sm font-medium mb-2">Soil Type</label>
-                  <input
-                    type="text"
-                    value={soilType}
-                    onChange={(e) => setSoilType(e.target.value)}
-                    placeholder="e.g., Loamy"
-                    className="w-full border border-gray-300 dark:border-gray-600 px-4 py-3 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white dark:bg-gray-700 transition-all"
-                    required
-                  />
-                </div>
 
                 <div>
                   <label className="block text-sm font-medium mb-2">Nitrogen Level (N)</label>
