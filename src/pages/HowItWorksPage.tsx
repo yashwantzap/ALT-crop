@@ -17,6 +17,8 @@ const HowItWorksPage = () => {
   const [alternateInstructions, setAlternateInstructions] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [alternateFertilizerInstructions, setAlternateFertilizerInstructions] = useState({});
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,9 +28,7 @@ const HowItWorksPage = () => {
     try {
       const response = await fetch("/api/crop-recommendation", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           N: parseFloat(N),
           P: parseFloat(P),
@@ -42,23 +42,21 @@ const HowItWorksPage = () => {
         }),
       });
 
-      if (!response.ok) {
-        throw new Error("Failed to get recommendation");
-      }
+      if (!response.ok) throw new Error("Failed to get recommendation");
 
       const data = await response.json();
-      
       setRecommendedCrop(data.crop);
-      
       if (showAlternate && data.alternate_crop) {
         setAlternateCrop(data.alternate_crop);
         setAlternateInstructions(data.instructions || "");
+        setAlternateFertilizerInstructions(data.fertilizer_instructions || {});
       } else {
         setAlternateCrop("");
         setAlternateInstructions("");
+        setAlternateFertilizerInstructions({});
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "An error occurred");
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "An error occurred");
       setRecommendedCrop("");
       setAlternateCrop("");
       setAlternateInstructions("");
@@ -73,10 +71,11 @@ const HowItWorksPage = () => {
       <main className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-3xl font-bold mb-8 text-center">Crop Recommendation System</h1>
-          
+
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-6">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {/* Input fields for soilType, N, P, K, ph, temperature, humidity, rainfall */}
                 <div>
                   <label className="block text-sm font-medium mb-2">Soil Type</label>
                   <input
@@ -89,6 +88,9 @@ const HowItWorksPage = () => {
                   />
                 </div>
 
+                {/* Repeat inputs similarly for other numeric fields with proper labels */}
+
+                {/* Nitrogen */}
                 <div>
                   <label className="block text-sm font-medium mb-2">Nitrogen Level (N)</label>
                   <input
@@ -102,6 +104,7 @@ const HowItWorksPage = () => {
                   />
                 </div>
 
+                {/* Phosphorus */}
                 <div>
                   <label className="block text-sm font-medium mb-2">Phosphorus Level (P)</label>
                   <input
@@ -115,6 +118,7 @@ const HowItWorksPage = () => {
                   />
                 </div>
 
+                {/* Potassium */}
                 <div>
                   <label className="block text-sm font-medium mb-2">Potassium Level (K)</label>
                   <input
@@ -128,6 +132,7 @@ const HowItWorksPage = () => {
                   />
                 </div>
 
+                {/* Soil pH */}
                 <div>
                   <label className="block text-sm font-medium mb-2">Soil pH</label>
                   <input
@@ -141,6 +146,7 @@ const HowItWorksPage = () => {
                   />
                 </div>
 
+                {/* Temperature */}
                 <div>
                   <label className="block text-sm font-medium mb-2">Temperature (°C)</label>
                   <input
@@ -154,6 +160,7 @@ const HowItWorksPage = () => {
                   />
                 </div>
 
+                {/* Humidity */}
                 <div>
                   <label className="block text-sm font-medium mb-2">Humidity (%)</label>
                   <input
@@ -167,6 +174,7 @@ const HowItWorksPage = () => {
                   />
                 </div>
 
+                {/* Rainfall */}
                 <div>
                   <label className="block text-sm font-medium mb-2">Rainfall (mm)</label>
                   <input
@@ -181,7 +189,7 @@ const HowItWorksPage = () => {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-3 pt-2">
+              <div className="flex items-center space-x-3 pt-2 mb-4">
                 <input
                   type="checkbox"
                   id="alternate"
@@ -214,7 +222,6 @@ const HowItWorksPage = () => {
             </form>
           </div>
 
-          {/* Error Display */}
           {error && (
             <div className="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 rounded-lg p-6 mb-6 shadow-md">
               <div className="flex items-start">
@@ -231,7 +238,6 @@ const HowItWorksPage = () => {
             </div>
           )}
 
-          {/* Recommended Crop Display */}
           {recommendedCrop && (
             <div className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border border-green-200 dark:border-green-700 rounded-lg p-6 mb-6 shadow-lg">
               <div className="flex items-center space-x-3">
@@ -246,7 +252,6 @@ const HowItWorksPage = () => {
             </div>
           )}
 
-          {/* Alternate Crop Display */}
           {alternateCrop && (
             <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-700 rounded-lg p-6 shadow-lg">
               <div className="flex items-center space-x-3 mb-4">
@@ -258,7 +263,7 @@ const HowItWorksPage = () => {
                   <p className="text-xl font-bold text-blue-700 dark:text-blue-300">{alternateCrop}</p>
                 </div>
               </div>
-              
+
               {alternateInstructions && (
                 <div className="mt-4 bg-white dark:bg-gray-800 rounded-md p-5 border border-blue-100 dark:border-blue-800">
                   <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center">
@@ -268,6 +273,18 @@ const HowItWorksPage = () => {
                     Growing Instructions
                   </h4>
                   <pre className="whitespace-pre-wrap text-sm text-gray-600 dark:text-gray-300 leading-relaxed font-sans">{alternateInstructions}</pre>
+                </div>
+              )}
+              {alternateFertilizerInstructions && Object.keys(alternateFertilizerInstructions).length > 0 && (
+                <div className="mt-4 bg-white dark:bg-gray-800 rounded-md p-5 border border-blue-100 dark:border-blue-800">
+                  <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                    Fertilizer Suggestions
+                  </h4>
+                  <ul className="list-disc pl-5">
+                    {Object.entries(alternateFertilizerInstructions).map(([nutrient, instruction]) => (
+                      <li key={nutrient} className="text-sm text-gray-600 dark:text-gray-300">{instruction}</li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </div>

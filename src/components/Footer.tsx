@@ -7,8 +7,6 @@ const Footer = () => {
   const footerLinks = {
     product: [
       { name: "How It Works", href: "#how-it-works" },
-      { name: "Pricing", href: "#pricing" },
-      { name: "API Documentation", href: "#" }
     ],
     company: [
       { name: "About Us", href: "#about" },
@@ -16,15 +14,8 @@ const Footer = () => {
     support: [
       { name: "Help Center", href: "#" },
       { name: "Contact", href: "#contact" },
-      { name: "Community", href: "#" },
-      { name: "Training", href: "#" }
+
     ],
-    legal: [
-      { name: "Privacy Policy", href: "#" },
-      { name: "Terms of Service", href: "#" },
-      { name: "Cookie Policy", href: "#" },
-      { name: "Security", href: "#" }
-    ]
   };
 
   const socialLinks = [
@@ -137,21 +128,7 @@ const Footer = () => {
             </div>
 
             {/* Legal Links */}
-            <div>
-              <h4 className="font-semibold mb-4">Legal</h4>
-              <ul className="space-y-2">
-                {footerLinks.legal.map((link) => (
-                  <li key={link.name}>
-                    <a 
-                      href={link.href}
-                      className="text-primary-foreground/80 hover:text-accent transition-colors duration-300 text-sm"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+
           </div>
         </div>
 
